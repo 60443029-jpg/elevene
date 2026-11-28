@@ -36,7 +36,7 @@ do_action('the_perfume_shop_before_footer_content_action');
 		                        <aside id="search" class="widget" role="complementary" aria-label="firstsidebar">
 		                            <h5 class="widget-title"><?php esc_html_e( 'Sobre Nosotros', 'the-perfume-shop' ); ?></h5>
 		                            <div class="textwidget">
-		                            	<p><?php esc_html_e( 'En ELEVENE curamos perfumería de alta gama y joyería fina para damas y caballeros. Fragancias y piezas exclusivas elegidas para resaltar tu elegancia, sofisticación e identidad.', 'the-perfume-shop' ); ?></p>
+		                            	<p><?php esc_html_e( 'En ELEVANE curamos perfumería de alta gama y joyería fina para damas y caballeros. Fragancias y piezas exclusivas elegidas para resaltar tu elegancia, sofisticación e identidad.', 'the-perfume-shop' ); ?></p>
 		                            </div>
 		                        </aside>
 		                    <?php endif; ?>

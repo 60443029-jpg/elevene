@@ -261,7 +261,7 @@ function the_perfume_shop_scripts() {
 	// fontawesome
 	wp_enqueue_style( 'fontawesome-style', get_template_directory_uri() .'/assets/css/fontawesome/css/all.css' );
 
-	// ELEVENE custom design
+	// ELEVANE custom design
 	wp_enqueue_style( 'elevane-custom', get_theme_file_uri( '/assets/css/elevane-custom.css' ), array( 'the-perfume-shop-style' ), '1.2' );
 
     wp_enqueue_script('the-perfume-shop-theme-js', get_template_directory_uri() . '/assets/js/theme-script.js', array('jquery'), '', true );
@@ -1206,7 +1206,7 @@ function free_mnssp_get_collections() {
     return  [];
 }
 
-function elevene_es_gettext_map( $text, $domain ) {
+function ELEVANE_es_gettext_map( $text, $domain ) {
 	static $map = null;
 	if ( null === $map ) {
 		$map = array(
@@ -1286,30 +1286,30 @@ function elevene_es_gettext_map( $text, $domain ) {
 	return null;
 }
 
-function elevene_es_gettext_filter( $translation, $text, $domain ) {
-	$mapped = elevene_es_gettext_map( $text, $domain );
+function ELEVANE_es_gettext_filter( $translation, $text, $domain ) {
+	$mapped = ELEVANE_es_gettext_map( $text, $domain );
 	if ( null !== $mapped && ( $translation === $text || '' === $translation ) ) {
 		return $mapped;
 	}
 	return $translation;
 }
-add_filter( 'gettext', 'elevene_es_gettext_filter', 10, 3 );
+add_filter( 'gettext', 'ELEVANE_es_gettext_filter', 10, 3 );
 
-function elevene_es_ngettext_filter( $translation, $single, $plural, $number, $domain ) {
+function ELEVANE_es_ngettext_filter( $translation, $single, $plural, $number, $domain ) {
 	$text = ( 1 === (int) $number ) ? $single : $plural;
-	$mapped = elevene_es_gettext_map( $text, $domain );
+	$mapped = ELEVANE_es_gettext_map( $text, $domain );
 	if ( null !== $mapped && ( $translation === $text || '' === $translation ) ) {
 		return $mapped;
 	}
 	return $translation;
 }
-add_filter( 'ngettext', 'elevene_es_ngettext_filter', 10, 5 );
+add_filter( 'ngettext', 'ELEVANE_es_ngettext_filter', 10, 5 );
 
-function elevene_es_rating_html_filter( $html, $rating, $count ) {
+function ELEVANE_es_rating_html_filter( $html, $rating, $count ) {
 	if ( '' === $html || 0 >= (float) $rating ) {
 		$label = __( 'Not yet rated', 'woocommerce' );
 		$html  = '<div class="star-rating star-rating--empty" role="img" aria-label="' . esc_attr( $label ) . '"><span style="width:0%"></span></div>';
 	}
 	return $html;
 }
-add_filter( 'woocommerce_product_get_rating_html', 'elevene_es_rating_html_filter', 20, 3 );
+add_filter( 'woocommerce_product_get_rating_html', 'ELEVANE_es_rating_html_filter', 20, 3 );

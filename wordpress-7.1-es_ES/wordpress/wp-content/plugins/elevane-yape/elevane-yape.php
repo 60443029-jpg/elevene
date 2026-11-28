@@ -1,29 +1,29 @@
 <?php
 /**
- * Plugin Name: ELEVENE - Pago con Yape
+ * Plugin Name: ELEVANE - Pago con Yape
  * Description: Añade Yape como método de pago en WooCommerce (transferencia con QR y envío de comprobante).
  * Version: 1.1
- * Author: ELEVENE
+ * Author: ELEVANE
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_filter( 'woocommerce_payment_gateways', 'elevene_yape_add_gateway' );
-function elevene_yape_add_gateway( $gateways ) {
-	$gateways[] = 'ELEVENE_Yape_Gateway';
+add_filter( 'woocommerce_payment_gateways', 'ELEVANE_yape_add_gateway' );
+function ELEVANE_yape_add_gateway( $gateways ) {
+	$gateways[] = 'ELEVANE_Yape_Gateway';
 	return $gateways;
 }
 
-add_action( 'woocommerce_blocks_payment_method_type_registration', 'elevene_yape_register_blocks_payment_method' );
-function elevene_yape_register_blocks_payment_method( $registry ) {
+add_action( 'woocommerce_blocks_payment_method_type_registration', 'ELEVANE_yape_register_blocks_payment_method' );
+function ELEVANE_yape_register_blocks_payment_method( $registry ) {
 	if ( ! class_exists( 'Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType' ) ) {
 		return;
 	}
 
-	if ( ! class_exists( 'ELEVENE_Yape_Payment_Method_Type' ) ) {
-		class ELEVENE_Yape_Payment_Method_Type extends Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType {
+	if ( ! class_exists( 'ELEVANE_Yape_Payment_Method_Type' ) ) {
+		class ELEVANE_Yape_Payment_Method_Type extends Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType {
 			protected $name = 'yape';
 
 			public function initialize() {
@@ -35,12 +35,12 @@ function elevene_yape_register_blocks_payment_method( $registry ) {
 			}
 
 			public function get_payment_method_script_handles() {
-				$handle = 'elevene-yape-blocks';
+				$handle = 'ELEVANE-yape-blocks';
 
 				if ( ! wp_script_is( $handle, 'registered' ) ) {
 					wp_register_script(
 						$handle,
-						plugins_url( 'elevene-yape-blocks.js', __FILE__ ),
+						plugins_url( 'ELEVANE-yape-blocks.js', __FILE__ ),
 						array(
 							'react-jsx-runtime',
 							'wc-blocks-registry',
@@ -72,17 +72,17 @@ function elevene_yape_register_blocks_payment_method( $registry ) {
 		}
 	}
 
-	$registry->register( new ELEVENE_Yape_Payment_Method_Type() );
+	$registry->register( new ELEVANE_Yape_Payment_Method_Type() );
 }
 
-add_action( 'plugins_loaded', 'elevene_yape_init', 11 );
-function elevene_yape_init() {
+add_action( 'plugins_loaded', 'ELEVANE_yape_init', 11 );
+function ELEVANE_yape_init() {
 
 	if ( ! class_exists( 'WC_Payment_Gateway' ) ) {
 		return;
 	}
 
-	class ELEVENE_Yape_Gateway extends WC_Payment_Gateway {
+	class ELEVANE_Yape_Gateway extends WC_Payment_Gateway {
 
 		public $qr_url     = '';
 		public $yape_name  = '';
@@ -158,7 +158,7 @@ function elevene_yape_init() {
 			$phone  = $this->yape_phone;
 			$name   = $this->yape_name;
 
-			echo '<div class="elevene-yape-box" style="margin-top:12px;padding:15px;border:1px dashed #2e7d32;border-radius:8px;text-align:center;">';
+			echo '<div class="ELEVANE-yape-box" style="margin-top:12px;padding:15px;border:1px dashed #2e7d32;border-radius:8px;text-align:center;">';
 
 			if ( $qr ) {
 				echo '<img src="' . esc_url( $qr ) . '" alt="QR Yape" style="max-width:220px;height:auto;display:block;margin:0 auto 10px;" />';
@@ -182,7 +182,7 @@ function elevene_yape_init() {
 		public function process_payment( $order_id ) {
 			$order = wc_get_order( $order_id );
 
-			$order->update_status( 'on-hold', __( 'Pago con Yape pendiente de confirmación. Esperando comprobante del cliente.', 'elevene-yape' ) );
+			$order->update_status( 'on-hold', __( 'Pago con Yape pendiente de confirmación. Esperando comprobante del cliente.', 'ELEVANE-yape' ) );
 
 			if ( function_exists( 'wc_reduce_stock_levels' ) ) {
 				wc_reduce_stock_levels( $order_id );
@@ -199,9 +199,9 @@ function elevene_yape_init() {
 		}
 
 		public function thankyou_page( $order ) {
-			echo '<h3>' . esc_html__( 'Pago con Yape', 'elevene-yape' ) . '</h3>';
+			echo '<h3>' . esc_html__( 'Pago con Yape', 'ELEVANE-yape' ) . '</h3>';
 			$this->render_yape_info();
-			echo '<p>' . esc_html__( 'Una vez enviado el comprobante, confirmaremos tu pedido por correo o WhatsApp.', 'elevene-yape' ) . '</p>';
+			echo '<p>' . esc_html__( 'Una vez enviado el comprobante, confirmaremos tu pedido por correo o WhatsApp.', 'ELEVANE-yape' ) . '</p>';
 		}
 
 		public function email_instructions( $order, $sent_to_admin, $plain_text = false ) {
@@ -209,9 +209,9 @@ function elevene_yape_init() {
 				return;
 			}
 			if ( $plain_text ) {
-				echo esc_html__( 'Realiza el pago por Yape al número ', 'elevene-yape' ) . esc_html( $this->yape_phone ) . esc_html__( ' y envía el comprobante a WhatsApp 912 858 033 o a anniecalcina647@gmail.com.', 'elevene-yape' ) . PHP_EOL;
+				echo esc_html__( 'Realiza el pago por Yape al número ', 'ELEVANE-yape' ) . esc_html( $this->yape_phone ) . esc_html__( ' y envía el comprobante a WhatsApp 912 858 033 o a anniecalcina647@gmail.com.', 'ELEVANE-yape' ) . PHP_EOL;
 			} else {
-				echo '<h3>' . esc_html__( 'Pago con Yape', 'elevene-yape' ) . '</h3>';
+				echo '<h3>' . esc_html__( 'Pago con Yape', 'ELEVANE-yape' ) . '</h3>';
 				$this->render_yape_info();
 			}
 		}
