@@ -261,6 +261,9 @@ function the_perfume_shop_scripts() {
 	// fontawesome
 	wp_enqueue_style( 'fontawesome-style', get_template_directory_uri() .'/assets/css/fontawesome/css/all.css' );
 
+	// ELEVENE custom design
+	wp_enqueue_style( 'elevane-custom', get_theme_file_uri( '/assets/css/elevane-custom.css' ), array( 'the-perfume-shop-style' ), '1.2' );
+
     wp_enqueue_script('the-perfume-shop-theme-js', get_template_directory_uri() . '/assets/js/theme-script.js', array('jquery'), '', true );
 
     wp_enqueue_script('owl.carousel-js', get_template_directory_uri() . '/assets/js/owl.carousel.js', array('jquery'), '', true );
