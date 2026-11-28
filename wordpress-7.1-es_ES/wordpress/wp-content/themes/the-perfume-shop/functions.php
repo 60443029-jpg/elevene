@@ -1313,3 +1313,20 @@ function ELEVANE_es_rating_html_filter( $html, $rating, $count ) {
 	return $html;
 }
 add_filter( 'woocommerce_product_get_rating_html', 'ELEVANE_es_rating_html_filter', 20, 3 );
+
+function elevane_whatsapp_float() {
+	if ( is_admin() ) {
+		return;
+	}
+	$phone    = '51912858033';
+	$message  = rawurlencode( '¡Hola ELEVANE! Me interesa conocer más sobre sus fragancias y joyas. ¿Me pueden ayudar?' );
+	$wa_url   = 'https://wa.me/' . $phone . '?text=' . $message;
+	?>
+	<a class="elevane-wa-float" href="<?php echo esc_url( $wa_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" title="WhatsApp ELEVANE">
+		<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+			<path fill="#fff" d="M16.004 3C9.383 3 4 8.383 4 15.004c0 2.116.555 4.184 1.61 5.996L4 29l8.203-1.578A11.94 11.94 0 0 0 16.004 27C22.625 27 28 21.617 28 14.996S22.625 3 16.004 3zm0 21.832c-1.79 0-3.542-.477-5.07-1.375l-.363-.215-4.87.93.953-4.746-.238-.375A9.77 9.77 0 0 1 6.2 15C6.2 9.59 10.594 5.2 16.004 5.2S25.8 9.59 25.8 14.996 21.406 24.832 16.004 24.832zm5.63-7.32c-.309-.155-1.827-.9-2.11-1.004-.282-.104-.487-.155-.692.155-.206.309-.797 1.004-.977 1.21-.18.206-.36.23-.668.078-.309-.155-1.302-.48-2.48-1.53-.92-.817-1.54-1.827-1.72-2.136-.18-.309-.02-.476.135-.63.138-.137.309-.355.463-.532.155-.177.206-.309.309-.515.104-.206.052-.387-.026-.542-.078-.155-.692-1.667-.948-2.28-.25-.59-.504-.51-.692-.518l-.592-.01c-.206 0-.54.078-.823.387-.282.309-1.08 1.056-1.08 2.574s1.105 2.988 1.26 3.194c.155.206 2.175 3.32 5.27 4.655.736.317 1.31.507 1.757.649.738.235 1.41.202 1.94.122.592-.088 1.827-.747 2.085-1.468.257-.72.257-1.337.18-1.468-.078-.13-.282-.206-.59-.361z"/>
+		</svg>
+	</a>
+	<?php
+}
+add_action( 'wp_footer', 'elevane_whatsapp_float', 20 );
